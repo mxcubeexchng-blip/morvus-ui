@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MORVUS — The Draw Chamber</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Orbitron:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- ethers v5 -->
+  <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <main class="main-left">
+        <header class="header">
+          <div>
+            <div class="brand">MORVUS</div>
+            <div class="subtitle">THE DRAW CHAMBER</div>
+          </div>
+
+          <div class="wallet-block">
+            <div id="walletAddr" class="small muted">Not connected</div>
+            <button id="connectBtn" class="btn ghost">CONNECT WALLET</button>
+          </div>
+        </header>
+
+        <p class="tag">A realm where every draw is a ritual, and every winner is Crowned in Luck.</p>
+        <p class="price">Entry Cost: <strong>1 POL</strong></p>
+
+        <div class="actions">
+          <button id="enterBtn" class="btn primary big">ENTER RAFFLE</button>
+          <button id="checkBtn" class="btn ghost">CHECK & DRAW</button>
+        </div>
+
+        <section class="stats">
+          <div class="stat">
+            <div class="label">Players</div>
+            <div id="playersCount" class="value">-</div>
+          </div>
+          <div class="stat">
+            <div class="label">Pool</div>
+            <div id="pool" class="value">- POL</div>
+          </div>
+          <div class="stat">
+            <div class="label">Time Left</div>
+            <div id="timeLeft" class="value">-</div>
+          </div>
+          <div class="stat">
+            <div class="label">Recent Winner</div>
+            <div id="recentWinner" class="value">-</div>
+          </div>
+        </section>
+
+        <h4 class="players-title">Players</h4>
+        <pre id="playersList" class="players-list">-</pre>
+
+        <div class="footer-row">
+          <button id="refreshBtn" class="btn ghost small">Refresh</button>
+          <div id="statusMsg" class="small muted" style="flex:1;text-align:left;padding-left:12px"></div>
+        </div>
+
+        <div class="credits">Built for Morvus • Polygon (POL)</div>
+      </main>
+
+      <aside class="panel-right">
+        <div class="panel-section">
+          <div class="small muted">Contract</div>
+          <div class="mono" id="contractAddr">0xDe0456437081cf1034a3B4DC9336B2859Aa31bF1</div>
+        </div>
+
+        <div class="panel-section">
+          <div class="small muted">VRF Status</div>
+          <div id="vrfStatus" class="mono">—</div>
+        </div>
+
+        <div class="panel-section">
+          <div class="small muted">Network</div>
+          <div class="mono">Polygon RPC</div>
+        </div>
+
+        <div style="margin-top:auto" class="panel-section">
+          <div class="small muted">Last action</div>
+          <div id="lastAction" class="mono">—</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="script.js" type="module"></script>
+</body>
+</html>
